@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard - Burnout Risk System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i>
+            <h2>Burnout Monitor</h2>
+        </div>
+        <div class="user-menu">
+            <span>Welcome, <strong class="display-username">Employee</strong></span>
+            <button onclick="logout()" class="btn-secondary small-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard">
+        <header class="header">
+            <h1>My Productivity & Wellbeing</h1>
+            <p class="subtitle">Track your tasks and monitor your burnout risk in real-time.</p>
+        </header>
+
+        <main class="main-content">
+            <div class="left-column">
+                <section class="card input-section">
+                    <h2><i class="fa-solid fa-stopwatch"></i> Log Activity</h2>
+                    <form id="task-form">
+                        <div class="form-group">
+                            <label for="task-name">Task Description</label>
+                            <input type="text" id="task-name" required placeholder="e.g., Code Review, Client Meeting">
+                        </div>
+                        <div class="form-group">
+                            <label for="task-category">Category</label>
+                            <select id="task-category" class="form-control" required>
+                                <option value="deep-work">Deep Work (Coding, Writing)</option>
+                                <option value="meeting">Meeting / Call</option>
+                                <option value="admin">Admin / Emails</option>
+                                <option value="break">Break / Rest</option>
+                            </select>
+                        </div>
+                        <div class="time-inputs">
+                            <div class="form-group">
+                                <label for="start-time">Start Time</label>
+                                <input type="time" id="start-time" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="end-time">End Time</label>
+                                <input type="time" id="end-time" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary"><i class="fa-solid fa-plus"></i> Add Activity</button>
+                    </form>
+                </section>
+
+                <section class="card alert-section">
+                    <h2><i class="fa-solid fa-lightbulb"></i> Smart Insights & Alerts</h2>
+                    <div id="alerts-container">
+                        <div class="alert-item default-alert"><i class="fa-solid fa-info-circle"></i> Log tasks to generate insights.</div>
+                    </div>
+                </section>
+                
+                <section class="card chart-section">
+                    <h2><i class="fa-solid fa-chart-line"></i> Daily Work Breakdown</h2>
+                    <canvas id="workChart"></canvas>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <div class="stat-info">
+                            <h3>Total Tasks</h3>
+                            <p id="total-tasks">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-clock"></i>
+                        <div class="stat-info">
+                            <h3>Hours Worked</h3>
+                            <p id="total-hours">0.0</p>
+                        </div>
+                    </div>
+                    <div class="stat-box warning-box" id="switch-box">
+                        <i class="fa-solid fa-shuffle"></i>
+                        <div class="stat-info">
+                            <h3>Context Switches</h3>
+                            <p id="total-switches">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <section class="card risk-section">
+                    <h2><i class="fa-solid fa-shield-halved"></i> Burnout Risk Score</h2>
+                    <div class="risk-display">
+                        <div class="risk-level" id="risk-level">LOW</div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="risk-progress" style="width: 5%;"></div>
+                        </div>
+                        <p id="risk-message">Your workload is balanced. Keep it up!</p>
+                        
+                        <div class="risk-factors">
+                            <h4>Contributing Factors:</h4>
+                            <ul id="risk-factors-list">
+                                <li><i class="fa-solid fa-check text-success"></i> Healthy workload intensity</li>
+                                <li><i class="fa-solid fa-check text-success"></i> Low fragmentation</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="card tasks-list-section">
+                    <div class="section-header">
+                        <h2><i class="fa-solid fa-list-ul"></i> Today's Activity Log</h2>
+                        <button id="reset-btn" class="btn-secondary small-btn"><i class="fa-solid fa-trash"></i> Clear Day</button>
+                    </div>
+                    <ul id="task-list" class="task-list">
+                        <!-- Tasks will be added here -->
+                    </ul>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

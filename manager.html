@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Dashboard - Burnout Risk System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="top-nav manager-nav">
+        <div class="logo">
+            <i class="fa-solid fa-users-gear"></i>
+            <h2>Manager Portal</h2>
+        </div>
+        <div class="user-menu">
+            <span>Welcome, <strong class="display-username">Manager</strong></span>
+            <button onclick="logout()" class="btn-secondary small-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+        </div>
+    </nav>
+
+    <div class="dashboard manager-dashboard">
+        <header class="header">
+            <h1>Team Wellbeing Overview</h1>
+            <p class="subtitle">Monitor burnout risks across your team and identify factors contributing to overwork.</p>
+        </header>
+
+        <main class="main-content single-column">
+            <section class="card">
+                <h2><i class="fa-solid fa-users"></i> Employee Risk Registry</h2>
+                <div class="table-container">
+                    <table class="data-table" id="team-table">
+                        <thead>
+                            <tr>
+                                <th>Employee Name</th>
+                                <th>Risk Level</th>
+                                <th>Hours Today</th>
+                                <th>Context Switches</th>
+                                <th>Last Active</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="team-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="empty-state" style="display:none; text-align:center; padding: 2rem; color: var(--text-muted);">
+                    <i class="fa-solid fa-folder-open" style="font-size: 2rem; margin-bottom: 1rem; color: #cbd5e1;"></i>
+                    <p>No employee data available yet. Employees need to log tasks first.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Modal for details -->
+    <div id="detail-modal" class="modal">
+        <div class="modal-content card">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title"><i class="fa-solid fa-user-shield"></i> Intervention Required</h2>
+            <div id="modal-body">
+                <p>This employee is showing signs of high burnout risk due to extreme fragmentation (context switching) and lack of recovery periods.</p>
+                <br>
+                <p><strong>Recommended Action:</strong> Schedule a 1-on-1 check-in to discuss workload redistribution.</p>
+            </div>
+            <button class="btn-primary" onclick="closeModal()" style="margin-top: 1rem;">Close</button>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="manager.js"></script>
+</body>
+</html>
